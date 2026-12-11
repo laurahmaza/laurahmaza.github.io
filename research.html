@@ -13,12 +13,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research — Laura H. Maza</title>
-  <meta name="description" content="Independent research on how large language models respond to linguistic form when meaning is held constant: voice, clause subordination and register.">
+  <meta name="description" content="Independent research on evaluating language models: fidelity in pragmatic and social reasoning, retrieval and citation checks over the NIST AI RMF, and open-source evaluation tools.">
   <link rel="canonical" href="https://laurahmaza.com/research.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Laura H. Maza">
   <meta property="og:title" content="Research — Laura H. Maza">
-  <meta property="og:description" content="Independent research on how large language models respond to linguistic form when meaning is held constant: voice, clause subordination and register.">
+  <meta property="og:description" content="Independent research on evaluating language models: fidelity in pragmatic and social reasoning, retrieval and citation checks over the NIST AI RMF, and open-source evaluation tools.">
   <meta property="og:url" content="https://laurahmaza.com/research.html">
   <meta property="og:image" content="https://laurahmaza.com/photo.jpg">
   <meta name="twitter:card" content="summary">
@@ -37,20 +37,28 @@
 
     <h1>Research</h1>
     <p class="lede">
-      Do a language model&rsquo;s next-token probabilities shift when the meaning of a
-      prompt stays the same but its linguistic form changes: active or passive voice,
-      simple or subordinated clauses, formal or informal register?
+      When a cue inserted into the prompt shifts how a model interprets sarcasm,
+      implicature or an indirect request, does the model&rsquo;s stated reasoning
+      acknowledge that cue?
     </p>
     <p>
-      I measure that shift in the probability distribution itself, using
-      Jensen&ndash;Shannon divergence, rather than by comparing generated text. The
-      three contrasts come from functional grammar, so each one can be tested as a
-      separate, controlled variable instead of a loose bucket of paraphrases.
+      This study is in progress. Its difference threshold and refutation criterion
+      are not set yet, and it will be pre-registered on OSF before any data
+      collection. Before measuring anything on pragmatic tasks, I am building the
+      evaluation pieces that later runs will depend on: a golden set and a scoring
+      rubric, published in <a href="https://github.com/laurahmaza/eval-suite">eval-suite</a>.
+    </p>
+    <p>
+      My earlier work asked a related question about form: do a language model&rsquo;s
+      next-token probabilities shift when the meaning of a prompt stays the same but
+      its linguistic form changes? That work, and its preliminary result, is described
+      below.
       My decade teaching and analyzing English language and literature is what
-      makes that design possible; my decade in software is what makes it runnable.
+      makes this design possible; my decade in software is what makes it runnable.
     </p>
 
-    <h2 id="finding">First result (preliminary)</h2>
+    <!-- -->
+    <h2 id="finding">Earlier result (preliminary): register, voice and clause structure</h2>
     <p>
       Run against <code>distilgpt2</code> at temperature 1.0, register moved the
       next-token distribution far more than the other two contrasts.
@@ -73,9 +81,22 @@
     <p class="muted">
       Limits of this result: it rests on one prompt pair per contrast and a single
       small model, and the formal variant is also the longest and most complex, so
-      part of the gap may be a length effect. The next step holds token count
-      constant and scales to many pairs per contrast and to larger models.
+      part of the gap may be a length effect. A controlled follow-up would hold token count
+      constant and scale to many pairs per contrast and to larger models.
       Full details are in the <a href="https://github.com/laurahmaza/llm-probe#limitations">repository&rsquo;s limitations section</a>.
+    </p>
+
+    <h2>Current work: eval-suite</h2>
+    <p><a href="https://github.com/laurahmaza/eval-suite">eval-suite</a> evaluates rag-compliance. So far I have published:</p>
+    <ul class="plain-list">
+      <li>A golden set of 103 hand-reviewed cases for citation-checked question answering over the NIST AI RMF, published on GitHub on 8 December 2026.</li>
+      <li>A scoring rubric on a 0&ndash;2 scale with five dimensions (faithfulness, citation correctness, completeness, abstention and false premise), published on 9 December 2026 with a judge agreement script and its tests.</li>
+    </ul>
+    <p>
+      No model answers have been scored, and no agreement has been measured. All 103
+      gold answers were reviewed by one person, and a second labeler has not labeled
+      anything yet.
+      <a href="https://laurahmaza.substack.com/p/research-log-9-december-2026-golden">Research log, 9 December 2026</a>
     </p>
 
     <h2>Projects</h2>
@@ -99,14 +120,28 @@
     </div>
 
     <div class="project">
-      <h3>Cited retrieval over regulatory text</h3>
-      <span class="status">Coming soon</span>
-      <p>A retrieval pipeline that answers questions about the NIST AI RMF and related regulation, citing the exact passage behind every answer.</p>
+      <h3>rag-compliance</h3>
+      <p>A hybrid-retrieval pipeline over the real text of the NIST AI RMF 1.0, plus an
+      agent that answers compliance questions with citations checked against what it
+      retrieved. The retrieval evaluation uses 30 labeled queries and runs in
+      continuous integration. On that set, dense retrieval reached recall@10 = 0.933.</p>
+      <a href="https://github.com/laurahmaza/rag-compliance">github.com/laurahmaza/rag-compliance</a> &middot;
+      <a href="https://rag-compliance.onrender.com">Live demo</a>
+    </div>
+
+    <div class="project">
+      <!-- -->
+      <h3>eval-suite</h3>
+      <p>An evaluation of rag-compliance: a golden set of 103 hand-reviewed cases and a
+      scoring rubric for system answers. No system answers have been scored yet.</p>
+      <a href="https://github.com/laurahmaza/eval-suite">github.com/laurahmaza/eval-suite</a>
     </div>
 
     <p class="small muted" style="margin-top:2rem;">
       ORCID <a href="https://orcid.org/0009-0006-5298-9481">0009-0006-5298-9481</a> &middot;
       <a href="https://huggingface.co/laurahmaza">Hugging Face</a> &middot;
+      <a href="https://github.com/laurahmaza">GitHub</a> &middot;
+      <a href="https://x.com/Laurahmaza">X</a> &middot;
       <a href="log.html">Weekly research log</a>
     </p>
 
